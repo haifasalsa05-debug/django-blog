@@ -1,0 +1,55 @@
+{% extends 'blog/base.html' %} 
+
+{% block content %} 
+<article class="post-detail mb-5">
+    {# Judul dan Meta Data #}
+    <header class="mb-4">
+        <h1 class="display-4 fw-bold">{{ post.title }}</h1>
+        <div class="text-muted mb-2">
+            Oleh: <strong>{{ post.author }}</strong> | Dipublikasi: {{ post.published_date }}
+        </div>
+        
+        {% if user.is_authenticated %} 
+            <a href="{% url 'post_edit' pk=post.pk %}" class="btn btn-outline-secondary btn-sm">Edit Post</a>
+        {% endif %} 
+    </header>
+
+    {# Gambar Header #}
+    {% if post.header_image %} 
+        <div class="mb-4">
+            <img src="{{ post.header_image.url }}" class="img-fluid rounded shadow-sm" alt="{{ post.title }}" style="width: 100%; max-height: 400px; object-fit: cover;">
+        </div>
+    {% endif %} 
+
+    {# Isi Artikel #}
+    <div class="post-content fs-5 mb-5">
+        {{ post.text|safe }}
+    </div>
+
+    <hr>
+
+    {# Bagian Komentar #}
+    <section class="comments-section">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>Komentar</h3>
+            <a href="{% url 'add_comment_to_post' pk=post.pk %}" class="btn btn-primary btn-sm">Add comment</a>
+        </div>
+
+        {% for comment in post.comments.all %} 
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <strong class="text-primary">{{ comment.author }}</strong>
+                        <small class="text-muted">{{ comment.created_date }}</small>
+                    </div>
+                    <div class="comment-text">
+                        {{ comment.text|linebreaks }}
+                    </div>
+                </div>
+            </div>
+        {% empty %} 
+            <p class="text-muted italic">No comments here yet :(</p>
+        {% endfor %} 
+    </section>
+</article>
+{% endblock %}

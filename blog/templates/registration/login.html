@@ -1,0 +1,27 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+    
+    <div class="login-form">
+        
+        {# Bagian untuk menampilkan pesan error jika login gagal #}
+        {% if form.errors %}
+            <p class="error-message">Nama pengguna dan kata sandi Anda tidak cocok. Silakan coba lagi.</p>
+        {% endif %}
+
+        <h2>Silakan masuk:</h2>
+        
+        {# Tag <form> adalah HARUS untuk mengirimkan data #}
+        <form method="POST">
+            {% csrf_token %}
+            
+            {# Menampilkan field form (username dan password) dalam paragraf #}
+            {{ form.as_p }}
+            
+            {# Tombol submit untuk login #}
+            <button type="submit" class="save btn btn-default">Login</button>
+        </form>
+        
+    </div>
+
+{% endblock %}

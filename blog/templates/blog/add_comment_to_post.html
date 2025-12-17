@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    
+    <h2>New comment</h2>
+    
+    {# Tag <form> harus ada untuk mengirimkan data ke server #}
+    <form method="POST" class="post-form">
+        {% csrf_token %}
+        
+        {# Menampilkan field formulir (author dan text) #}
+        {{ form.as_p }}
+        
+        {# Tombol submit #}
+        <button type="submit" class="save btn btn-default">Send</button>
+    </form>
+    
+{% endblock %}
